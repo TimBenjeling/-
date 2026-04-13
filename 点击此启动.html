@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>工智联 - 硬核重工业技术服务平台</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
+<style>
+        @font-face {
+            font-family: 'Industry';
+            src: local('Impact'), local('Oswald');
+        }
+        .industrial-bg {
+            background-color: #0B1120;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(22, 93, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .metal-border {
+            border: 1px solid rgba(22, 93, 255, 0.3);
+            box-shadow: inset 0 0 10px rgba(22, 93, 255, 0.1);
+        }
+        .glass-morphism {
+            background: rgba(16, 24, 40, 0.85);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(22, 93, 255, 0.2);
+        }
+        .tab-active {
+            color: #165DFF;
+            text-shadow: 0 0 10px rgba(22, 93, 255, 0.5);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .btn-industrial {
+            background: linear-gradient(135deg, #165DFF 0%, #0045E6 100%);
+            transition: all 0.3s;
+        }
+        .btn-industrial:active {
+            transform: scale(0.95);
+            filter: brightness(1.2);
+        }
+        .btn-orange {
+            background: linear-gradient(135deg, #FF7D00 0%, #E67000 100%);
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex justify-center items-center min-h-screen font-sans text-gray-200">
+<!-- 手机外壳容器 -->
+<div class="w-[375px] h-[812px] bg-[#0B1120] rounded-[40px] border-[8px] border-gray-800 shadow-2xl relative overflow-hidden flex flex-col">
+<!-- 顶部状态栏 -->
+<div class="h-11 px-6 flex justify-between items-center z-50 bg-[#0B1120]">
+<span class="text-xs font-bold">14:30</span>
+<div class="flex gap-1.5 items-center">
+<iconify-icon class="text-xs" icon="mdi:signal"></iconify-icon>
+<iconify-icon class="text-xs" icon="mdi:wifi"></iconify-icon>
+<iconify-icon class="text-sm" icon="mdi:battery"></iconify-icon>
+</div>
+</div>
+<!-- 页面主容器 -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-20 relative" id="page-container">
+<!-- [页面1] 启动页 -->
+<div class="absolute inset-0 z-[100] bg-[#0B1120] flex flex-col items-center justify-center" id="page-splash">
+<div class="relative w-32 h-32 mb-8">
+<div class="absolute inset-0 border-4 border-[#165DFF] rounded-lg rotate-45 animate-spin-slow" style="animation-duration: 10s;"></div>
+<div class="absolute inset-2 border-2 border-dashed border-[#FF7D00] rounded-full animate-spin"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<iconify-icon class="text-6xl text-[#165DFF]" icon="mdi:cog"></iconify-icon>
+</div>
+</div>
+<h1 class="text-3xl font-black tracking-widest text-white italic">工智联 <span class="text-[#165DFF]">IND-LINK</span></h1>
+<p class="text-xs text-gray-500 mt-4 tracking-widest uppercase">High-End Mechanical Tech Service</p>
+<div class="mt-20 w-48 h-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-[#165DFF] animate-[loading_2.5s_ease-in-out_forwards]" id="splash-bar"></div>
+</div>
+<p class="text-[10px] text-gray-600 absolute bottom-12">© 2026 工智联技术 沪ICP备12345678号</p>
+</div>
+<!-- [页面2] 登录页 -->
+<div class="hidden p-8 flex flex-col justify-center h-full" id="page-login">
+<div class="mb-12">
+<h2 class="text-4xl font-bold text-white mb-2">欢迎回来</h2>
+<p class="text-gray-400">工业智联，协同创新</p>
+</div>
+<div class="space-y-6">
+<div class="relative">
+<label class="text-xs text-gray-500 absolute -top-2 left-3 bg-[#0B1120] px-1 uppercase tracking-tighter">Account / Mobile</label>
+<input class="w-full bg-transparent border border-gray-700 rounded-lg p-4 text-sm focus:border-[#165DFF] outline-none" placeholder="手机号或工程师ID" type="text"/>
+</div>
+<div class="relative">
+<label class="text-xs text-gray-500 absolute -top-2 left-3 bg-[#0B1120] px-1 uppercase tracking-tighter">Password</label>
+<input class="w-full bg-transparent border border-gray-700 rounded-lg p-4 text-sm focus:border-[#165DFF] outline-none" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex justify-between items-center text-xs text-gray-400">
+<label class="flex items-center gap-2"><input class="accent-[#165DFF]" type="checkbox"/> 记住密码</label>
+<a class="text-[#165DFF]" href="#">忘记密码?</a>
+</div>
+<button class="w-full py-4 rounded-xl text-white font-bold btn-industrial shadow-lg shadow-blue-500/20" onclick="handleLogin()">立即登录</button>
+<div class="flex items-center gap-4 py-4">
+<div class="flex-1 h-[1px] bg-gray-800"></div>
+<span class="text-xs text-gray-500 uppercase">Or Continue With</span>
+<div class="flex-1 h-[1px] bg-gray-800"></div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<button class="py-2 border border-gray-800 rounded-lg flex justify-center"><iconify-icon class="text-2xl text-green-500" icon="ri:wechat-fill"></iconify-icon></button>
+<button class="py-2 border border-gray-800 rounded-lg flex justify-center"><iconify-icon class="text-2xl text-blue-400" icon="ri:qq-fill"></iconify-icon></button>
+<button class="py-2 border border-gray-800 rounded-lg flex justify-center"><iconify-icon class="text-2xl text-gray-400" icon="ri:fingerprint-line"></iconify-icon></button>
+</div>
+</div>
+<p class="text-center mt-12 text-sm text-gray-500">没有账号? <a class="text-[#FF7D00] font-bold" href="#" onclick="switchPage('register')">立即注册申请认证</a></p>
+</div>
+<!-- [页面3] 首页 (Content) -->
+<div class="hidden industrial-bg" id="page-home">
+<!-- 顶部搜索与定位 -->
+<div class="px-5 pt-4 pb-2 flex items-center justify-between sticky top-0 bg-[#0B1120] z-40">
+<div class="flex items-center gap-2">
+<iconify-icon class="text-[#165DFF] text-xl" icon="mdi:map-marker-outline"></iconify-icon>
+<span class="text-sm font-bold">上海 · 全球工业园</span>
+</div>
+<div class="flex gap-4">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:qrcode-scan"></iconify-icon>
+<div class="relative">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:bell-outline"></iconify-icon>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-[#0B1120]"></span>
+</div>
+</div>
+</div>
+<!-- 搜索框 -->
+<div class="px-5 my-4">
+<div class="w-full bg-gray-800/50 rounded-full flex items-center px-4 py-2 border border-gray-700/50">
+<iconify-icon class="text-gray-500 mr-2" icon="mdi:magnify"></iconify-icon>
+<input class="bg-transparent text-sm w-full outline-none text-gray-300" placeholder="搜索非标方案、专家、设备、图纸..." type="text"/>
+</div>
+</div>
+<!-- 轮播 Banner -->
+<div class="px-5 h-36 overflow-hidden">
+<div class="w-full h-full rounded-2xl relative overflow-hidden group">
+<img alt="Heavy Industry Banner" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/510e916fd7434a91b46bab27009d8c59.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent p-6 flex flex-col justify-center">
+<span class="text-[10px] bg-[#FF7D00] text-white px-2 py-0.5 rounded-full w-fit mb-2 uppercase font-bold tracking-tighter">Innovation 2026</span>
+<h3 class="text-xl font-black italic">5轴联动<br/>柔性产线升级方案</h3>
+<button class="mt-2 text-xs text-[#165DFF] font-bold flex items-center gap-1">查看详情 <iconify-icon icon="mdi:chevron-right"></iconify-icon></button>
+</div>
+</div>
+</div>
+<!-- 8个快捷入口 -->
+<div class="grid grid-cols-4 gap-y-6 px-5 py-8">
+<div class="flex flex-col items-center gap-2" onclick="switchPage('market')">
+<div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+<iconify-icon class="text-2xl text-[#165DFF]" icon="mdi:factory"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">需求大厅</span>
+</div>
+<div class="flex flex-col items-center gap-2" onclick="switchPage('expert')">
+<div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
+<iconify-icon class="text-2xl text-[#FF7D00]" icon="mdi:account-tie-hat"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">专家咨询</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center border border-purple-500/20">
+<iconify-icon class="text-2xl text-purple-400" icon="mdi:monitor-dashboard"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">仿真中心</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20">
+<iconify-icon class="text-2xl text-green-400" icon="mdi:book-open-page-variant"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">标准手册</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
+<iconify-icon class="text-2xl text-cyan-400" icon="mdi:cogs"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">备件库</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center border border-pink-500/20">
+<iconify-icon class="text-2xl text-pink-400" icon="mdi:video-input-component"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">工艺视频</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20">
+<iconify-icon class="text-2xl text-yellow-400" icon="mdi:shield-check"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">质量认证</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-xl bg-gray-500/10 flex items-center justify-center border border-gray-500/20">
+<iconify-icon class="text-2xl text-gray-400" icon="mdi:dots-grid"></iconify-icon>
+</div>
+<span class="text-[11px] text-gray-400">全部应用</span>
+</div>
+</div>
+<!-- 热门动态滚动 -->
+<div class="px-5 mb-8">
+<div class="bg-gray-800/30 border-l-4 border-[#165DFF] p-3 flex items-center justify-between rounded-r-lg">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-[#165DFF] animate-bounce" icon="mdi:bullhorn-variant"></iconify-icon>
+<span class="text-[11px] text-gray-300">最新订单：[上海鸿鹄机械] 发布了“大型伺服液压站设计”...</span>
+</div>
+<iconify-icon class="text-xs text-gray-600" icon="mdi:close"></iconify-icon>
+</div>
+</div>
+<!-- 精选版块 -->
+<div class="px-5 space-y-8 pb-10">
+<!-- 热门需求 -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h4 class="text-lg font-bold border-l-4 border-[#165DFF] pl-2 leading-none">热门需求广场</h4>
+<span class="text-xs text-[#165DFF]">查看更多 <iconify-icon icon="mdi:chevron-right"></iconify-icon></span>
+</div>
+<div class="space-y-4">
+<!-- 需求卡片 1 -->
+<div class="bg-gray-800/40 metal-border rounded-xl p-4" onclick="switchPage('market-detail')">
+<div class="flex justify-between items-start mb-3">
+<h5 class="text-sm font-bold text-white">精密行星减速机非标外壳加工</h5>
+<span class="text-xs text-[#FF7D00] font-bold">¥12,500</span>
+</div>
+<div class="flex gap-2 mb-4">
+<span class="text-[10px] bg-gray-700 px-2 py-0.5 rounded text-gray-400">铝合金7075</span>
+<span class="text-[10px] bg-gray-700 px-2 py-0.5 rounded text-gray-400">公差 0.005mm</span>
+<span class="text-[10px] bg-gray-700 px-2 py-0.5 rounded text-gray-400">50件</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-gray-700/50">
+<div class="flex items-center gap-2">
+<img alt="User" class="w-5 h-5 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/20c06be616e34babb4588317d85c7780.jpg"/>
+<span class="text-[10px] text-gray-500">拓扑结构研发中心</span>
+</div>
+<span class="text-[10px] text-gray-600">3小时前发布</span>
+</div>
+</div>
+<!-- 需求卡片 2 -->
+<div class="bg-gray-800/40 metal-border rounded-xl p-4">
+<div class="flex justify-between items-start mb-3">
+<h5 class="text-sm font-bold text-white">某型多级泵轴承箱拓扑优化仿真</h5>
+<span class="text-xs text-[#FF7D00] font-bold">¥8,000</span>
+</div>
+<p class="text-[11px] text-gray-400 mb-4 line-clamp-2">需要进行轻量化设计，减重需达到15%以上，并保证强度符合GB/T标准...</p>
+<div class="flex justify-between items-center pt-3 border-t border-gray-700/50">
+<div class="flex items-center gap-2">
+<img alt="User" class="w-5 h-5 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/20c06be616e34babb4588317d85c7780.jpg"/>
+<span class="text-[10px] text-gray-500">西门子工业事业部</span>
+</div>
+<span class="text-[10px] text-gray-600">1天前发布</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 热门知识 -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h4 class="text-lg font-bold border-l-4 border-green-500 pl-2 leading-none">实战课程推荐</h4>
+<span class="text-xs text-[#165DFF]">进入知识库 <iconify-icon icon="mdi:chevron-right"></iconify-icon></span>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar">
+<div class="flex-shrink-0 w-48 bg-gray-800/40 rounded-xl overflow-hidden" onclick="switchPage('learn-detail')">
+<img alt="Course" class="w-full h-24 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/eea9f75bc727424e97f4e31431269968.jpg"/>
+<div class="p-3">
+<h5 class="text-xs font-bold text-white mb-1">重型挖掘机液压回路故障诊断</h5>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] text-gray-500">1.2k 人学过</span>
+<span class="text-[10px] text-green-400 font-bold">限时免费</span>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-48 bg-gray-800/40 rounded-xl overflow-hidden">
+<img alt="Course" class="w-full h-24 object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/eea9f75bc727424e97f4e31431269968.jpg"/>
+<div class="p-3">
+<h5 class="text-xs font-bold text-white mb-1">基于ABAQUS的非线性接触分析</h5>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] text-gray-500">856 人学过</span>
+<span class="text-[10px] text-[#FF7D00] font-bold">¥299.00</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 明星工程师 -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h4 class="text-lg font-bold border-l-4 border-[#FF7D00] pl-2 leading-none">入驻技术专家</h4>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-4 bg-gray-800/20 p-3 rounded-xl border border-gray-700/30">
+<img alt="Engineer" class="w-12 h-12 rounded-full border-2 border-[#165DFF]" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/0345f6ba3c454cfbb74db93cf1c49281.jpg"/>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-white">张工 (高级机械工程师)</span>
+<iconify-icon class="text-blue-500" icon="mdi:check-decagram"></iconify-icon>
+</div>
+<p class="text-[10px] text-gray-400 mt-1">擅长：非标自动化、机器人夹具设计、精密传动</p>
+</div>
+<button class="px-4 py-1.5 rounded-full text-[10px] border border-[#165DFF] text-[#165DFF] font-bold">咨询</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- [页面4] 需求广场 (Market) -->
+<div class="hidden industrial-bg p-5" id="page-market">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-black italic text-white uppercase tracking-wider">Market Square</h2>
+<button class="bg-[#FF7D00] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 shadow-lg shadow-orange-500/20" onclick="switchPage('market-post')">
+<iconify-icon icon="mdi:plus"></iconify-icon> 发布需求
+                    </button>
+</div>
+<!-- 筛选标签 -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar mb-6">
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-[#165DFF] text-white text-xs">全部</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-xs">机械设计</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-xs">液压传动</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-xs">CNC加工</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-xs">仿真优化</button>
+</div>
+<!-- 瀑布流/列表 -->
+<div class="space-y-4 pb-10">
+<!-- 项 1 -->
+<div class="bg-gray-800/40 rounded-xl p-4 metal-border relative overflow-hidden" onclick="switchPage('market-detail')">
+<div class="absolute top-0 right-0">
+<div class="bg-blue-600 text-white text-[9px] px-3 py-1 font-bold rounded-bl-xl uppercase">Emergency</div>
+</div>
+<h4 class="text-sm font-bold text-white mb-2 pr-12">高压大流量比例电磁阀控制柜设计</h4>
+<div class="flex items-center gap-4 text-[10px] text-gray-400 mb-4">
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:clock-outline"></iconify-icon> 周期 15天</span>
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:map-marker-outline"></iconify-icon> 远程协同</span>
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:file-certificate-outline"></iconify-icon> 需资质认证</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="text-[#FF7D00] font-black text-lg italic">¥18,000 <span class="text-[10px] text-gray-500 not-italic font-normal">起</span></div>
+<button class="px-6 py-2 rounded-lg bg-[#165DFF] text-white text-xs font-bold">立即参与</button>
+</div>
+</div>
+<!-- 项 2 -->
+<div class="bg-gray-800/40 rounded-xl p-4 metal-border">
+<h4 class="text-sm font-bold text-white mb-2">多工位转盘机装配调试服务</h4>
+<div class="flex items-center gap-4 text-[10px] text-gray-400 mb-4">
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:clock-outline"></iconify-icon> 周期 5天</span>
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:map-marker-outline"></iconify-icon> 常州 · 生产基地</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="text-[#FF7D00] font-black text-lg italic">¥5,500 <span class="text-[10px] text-gray-500 not-italic font-normal">/台</span></div>
+<button class="px-6 py-2 rounded-lg bg-gray-700 text-gray-400 text-xs font-bold">已截止</button>
+</div>
+</div>
+</div>
+</div>
+<!-- [页面5] 需求详情 (Detail) -->
+<div class="hidden industrial-bg" id="page-market-detail">
+<div class="h-64 relative">
+<img alt="Detail Image" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/8b2c8d8cff6f49bbaa52a92b1ea9752b.jpg"/>
+<button class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/50 flex items-center justify-center text-white" onclick="switchPage('market')">
+<iconify-icon class="text-2xl" icon="mdi:chevron-left"></iconify-icon>
+</button>
+</div>
+<div class="p-6 -mt-8 bg-[#0B1120] rounded-t-[30px] relative z-10">
+<div class="flex justify-between items-start mb-4">
+<h1 class="text-xl font-bold text-white">精密行星减速机非标外壳加工</h1>
+<span class="bg-green-500/20 text-green-500 text-[10px] px-2 py-1 rounded-md font-bold uppercase">招募中</span>
+</div>
+<div class="flex items-center gap-2 mb-6">
+<span class="text-2xl font-black text-[#FF7D00] italic">¥12,500.00</span>
+<span class="text-[10px] text-gray-500 line-through">预算 ¥15,000</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-gray-800/30 p-3 rounded-xl border border-gray-700/50">
+<p class="text-[10px] text-gray-500 uppercase">材料要求</p>
+<p class="text-sm font-bold text-gray-200">航空级铝合金 7075-T6</p>
+</div>
+<div class="bg-gray-800/30 p-3 rounded-xl border border-gray-700/50">
+<p class="text-[10px] text-gray-500 uppercase">交货日期</p>
+<p class="text-sm font-bold text-gray-200">2026-05-10 前</p>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-sm font-bold text-white mb-3 border-l-4 border-[#165DFF] pl-2 uppercase">技术规格 Technical Specs</h3>
+<div class="bg-gray-800/20 p-4 rounded-xl space-y-3">
+<div class="flex justify-between text-xs">
+<span class="text-gray-500">外径偏差</span>
+<span class="text-gray-200">+0.005 / -0.000 mm</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-gray-500">粗糙度 Ra</span>
+<span class="text-gray-200">≤ 0.8 μm</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-gray-500">加工设备</span>
+<span class="text-gray-200">5轴联动 CNC</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-gray-500">表面处理</span>
+<span class="text-gray-200">硬质阳极氧化 (黑色)</span>
+</div>
+</div>
+</div>
+<div class="mb-20">
+<h3 class="text-sm font-bold text-white mb-3 border-l-4 border-[#165DFF] pl-2 uppercase">需求描述 Description</h3>
+<p class="text-xs text-gray-400 leading-relaxed">
+                            本需求为高端机器人关节用减速机外壳，要求壁厚均匀性误差在0.02mm以内。供应商需提供原材料材质证明及三坐标测量报告。后续有1000套/月的长期订单潜力。
+                        </p>
+</div>
+</div>
+<!-- 底部交互条 -->
+<div class="fixed bottom-0 left-0 right-0 w-[375px] mx-auto glass-morphism p-4 flex items-center gap-4 z-50">
+<button class="w-12 h-12 rounded-xl bg-gray-800 flex items-center justify-center text-gray-400">
+<iconify-icon class="text-2xl" icon="mdi:star-outline"></iconify-icon>
+</button>
+<button class="flex-1 py-3 rounded-xl bg-gray-700 text-white text-sm font-bold" onclick="handleContact()">在线沟通</button>
+<button class="flex-1 py-3 rounded-xl btn-industrial text-white text-sm font-bold shadow-lg shadow-blue-500/30" onclick="handleTakeOrder()">立即接单</button>
+</div>
+</div>
+<!-- [页面6] 知识学习 (Learn) -->
+<div class="hidden industrial-bg p-5" id="page-learn">
+<h2 class="text-2xl font-black italic text-white uppercase tracking-wider mb-6">Tech Academy</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-gray-800/40 rounded-2xl overflow-hidden border border-gray-700/30" onclick="switchPage('learn-detail')">
+<div class="h-28 relative">
+<img alt="Course Cover" class="w-full h-full object-cover" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/a973ada1f5d44f8aa159e09d35bc0ecd.jpg"/>
+<span class="absolute bottom-2 right-2 bg-black/60 text-[9px] px-1.5 py-0.5 rounded">12:45</span>
+</div>
+<div class="p-3">
+<h4 class="text-xs font-bold text-white mb-2 h-8 line-clamp-2">工业泵组对中与激光测量实战</h4>
+<div class="flex justify-between items-center text-[9px] text-gray-500">
+<span>张三丰 专家</span>
+<span class="text-[#FF7D00]">¥99.00</span>
+</div>
+</div>
+</div>
+<!-- 更多课程卡片重复即可 -->
+</div>
+</div>
+<!-- [页面7] 专家广场 (Expert) -->
+<div class="hidden industrial-bg p-5" id="page-expert">
+<h2 class="text-2xl font-black italic text-white uppercase tracking-wider mb-6">Expert Network</h2>
+<div class="space-y-4">
+<div class="bg-gray-800/40 p-4 rounded-2xl border border-gray-700/30 flex gap-4">
+<img alt="Avatar" class="w-16 h-16 rounded-xl border border-[#165DFF]" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/c05488f6de544fb98aa1377ab95a6a6a.jpg"/>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-sm font-bold text-white">王博士</h4>
+<p class="text-[10px] text-[#165DFF] font-bold">哈工大机械工程博士</p>
+</div>
+<div class="text-right">
+<span class="text-[10px] text-gray-500">好评率 99%</span>
+<div class="flex text-[#FF7D00] text-[8px]">
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+</div>
+</div>
+</div>
+<p class="text-[10px] text-gray-400 mt-2">专注：航空发动机叶片多轴联动加工路径优化与力学仿真...</p>
+<div class="flex gap-2 mt-3">
+<button class="flex-1 py-1.5 rounded-lg border border-gray-700 text-[10px] text-gray-400">查看主页</button>
+<button class="flex-1 py-1.5 rounded-lg bg-[#165DFF] text-white text-[10px] font-bold" onclick="handleConsult()">立即咨询</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- [页面8] 消息中心 (Message) -->
+<div class="hidden industrial-bg" id="page-message">
+<div class="p-5 border-b border-gray-800 flex justify-between items-center sticky top-0 bg-[#0B1120] z-40">
+<h2 class="text-xl font-bold text-white">消息中心</h2>
+<iconify-icon class="text-xl text-gray-400" icon="mdi:comment-check-outline"></iconify-icon>
+</div>
+<div class="divide-y divide-gray-800/50">
+<div class="p-5 flex gap-4 hover:bg-gray-800/20 transition-all" onclick="switchPage('chat')">
+<div class="relative">
+<img alt="Chat" class="w-12 h-12 rounded-xl" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/8739ff22f007448dad5ec7f4356f3acc.jpg"/>
+<span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-[#0B1120]"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-sm font-bold text-white">拓扑结构研发中心</h4>
+<span class="text-[10px] text-gray-600">14:05</span>
+</div>
+<p class="text-[11px] text-gray-500 truncate">您发布的“精密外壳加工”方案我们已经看过了，细节...</p>
+</div>
+</div>
+<div class="p-5 flex gap-4">
+<div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-500">
+<iconify-icon class="text-2xl" icon="mdi:bell"></iconify-icon>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-sm font-bold text-white">系统通知</h4>
+<span class="text-[10px] text-gray-600">昨天</span>
+</div>
+<p class="text-[11px] text-gray-500 truncate">您的实名认证审核通过，已解锁发布需求权限。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- [页面9] 聊天窗口 (Chat) -->
+<div class="hidden industrial-bg flex flex-col h-full bg-[#0B1120]" id="page-chat">
+<div class="p-5 border-b border-gray-800 flex items-center gap-4 bg-[#0B1120]">
+<iconify-icon class="text-2xl text-white" icon="mdi:chevron-left" onclick="switchPage('message')"></iconify-icon>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-white leading-none">拓扑结构研发中心</h4>
+<span class="text-[9px] text-green-500">● 在线</span>
+</div>
+<iconify-icon class="text-xl text-gray-400" icon="mdi:phone-outline"></iconify-icon>
+<iconify-icon class="text-xl text-gray-400" icon="mdi:dots-vertical"></iconify-icon>
+</div>
+<div class="flex-1 p-5 space-y-6 overflow-y-auto hide-scrollbar">
+<div class="flex gap-3">
+<img alt="Avatar" class="w-8 h-8 rounded-lg" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/c05488f6de544fb98aa1377ab95a6a6a.jpg"/>
+<div class="max-w-[70%] bg-gray-800 p-3 rounded-2xl rounded-tl-none">
+<p class="text-[11px] text-gray-300">您好，关于减速机外壳的那个需求，我们需要确认下材料的SGS报告是否有随货提供？</p>
+</div>
+</div>
+<div class="flex gap-3 flex-row-reverse">
+<div class="w-8 h-8 rounded-lg bg-[#165DFF] flex items-center justify-center font-bold text-white text-[10px]">ME</div>
+<div class="max-w-[70%] bg-[#165DFF] p-3 rounded-2xl rounded-tr-none">
+<p class="text-[11px] text-white">有的，我们所有原材料都有完整批次的材质证明和ROHS认证。</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-gray-900 border-t border-gray-800 flex items-center gap-3">
+<iconify-icon class="text-2xl text-gray-500" icon="mdi:plus-circle-outline"></iconify-icon>
+<input class="flex-1 bg-gray-800 border-none rounded-full px-4 py-2 text-xs outline-none" placeholder="输入回复内容..." type="text"/>
+<iconify-icon class="text-2xl text-gray-500" icon="mdi:emoticon-outline"></iconify-icon>
+<button class="w-8 h-8 rounded-full bg-[#165DFF] flex items-center justify-center text-white">
+<iconify-icon class="text-lg" icon="mdi:send"></iconify-icon>
+</button>
+</div>
+</div>
+<!-- [页面10] 个人中心 (Mine) -->
+<div class="hidden industrial-bg" id="page-mine">
+<!-- 个人头部 -->
+<div class="p-8 pb-12 bg-gradient-to-b from-blue-600/20 to-transparent relative">
+<div class="flex items-center gap-6 mb-8">
+<div class="relative">
+<img alt="Profile" class="w-20 h-20 rounded-3xl border-2 border-[#165DFF] shadow-2xl shadow-blue-500/20" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/1180aa4b6be64a65ac77df466e15693b.jpg"/>
+<span class="absolute -bottom-2 -right-2 bg-[#FF7D00] text-white text-[10px] font-black px-2 py-0.5 rounded-lg border-2 border-[#0B1120]">L5</span>
+</div>
+<div class="flex-1">
+<h3 class="text-xl font-bold text-white flex items-center gap-2">李工 <iconify-icon class="text-blue-500 text-sm" icon="mdi:check-decagram"></iconify-icon></h3>
+<p class="text-[11px] text-gray-400 mt-1 uppercase tracking-widest">Mechanical Design Lead</p>
+<div class="flex gap-4 mt-4">
+<div class="text-center">
+<p class="text-sm font-black text-white">128</p>
+<p class="text-[9px] text-gray-600">接单数</p>
+</div>
+<div class="w-[1px] h-6 bg-gray-800 my-auto"></div>
+<div class="text-center">
+<p class="text-sm font-black text-white">4.9</p>
+<p class="text-[9px] text-gray-600">评分</p>
+</div>
+<div class="w-[1px] h-6 bg-gray-800 my-auto"></div>
+<div class="text-center">
+<p class="text-sm font-black text-white">15w+</p>
+<p class="text-[9px] text-gray-600">收益</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 钱包卡片 -->
+<div class="bg-gray-800/80 metal-border rounded-2xl p-5 flex justify-between items-center">
+<div>
+<p class="text-[10px] text-gray-500 uppercase font-bold mb-1">Total Assets (CNY)</p>
+<h4 class="text-2xl font-black italic text-white tracking-tighter">¥ 48,250.32</h4>
+</div>
+<button class="bg-[#165DFF] px-5 py-2 rounded-xl text-xs font-bold text-white shadow-lg shadow-blue-500/20">提现</button>
+</div>
+</div>
+<!-- 订单进度概览 -->
+<div class="px-5 mb-8">
+<div class="bg-gray-800/20 rounded-2xl p-4 grid grid-cols-4 gap-2">
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:clipboard-text-play-outline"></iconify-icon>
+<span class="text-[10px] text-gray-400">待执行</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-xl text-blue-500" icon="mdi:tools"></iconify-icon>
+<span class="text-[10px] text-gray-400">交付中</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:checkbox-marked-circle-outline"></iconify-icon>
+<span class="text-[10px] text-gray-400">已完成</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:message-draw"></iconify-icon>
+<span class="text-[10px] text-gray-400">待评价</span>
+</div>
+</div>
+</div>
+<!-- 功能列表 -->
+<div class="px-5 space-y-3 pb-10">
+<div class="bg-gray-800/10 p-4 rounded-xl flex justify-between items-center border border-gray-700/20">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-[#FF7D00]" icon="mdi:file-certificate"></iconify-icon>
+<span class="text-sm">资质与能力认证</span>
+</div>
+<span class="text-[10px] text-green-500 bg-green-500/10 px-2 py-0.5 rounded">已审核</span>
+</div>
+<div class="bg-gray-800/10 p-4 rounded-xl flex justify-between items-center border border-gray-700/20">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-blue-400" icon="mdi:shield-key-outline"></iconify-icon>
+<span class="text-sm">知识产权保护单</span>
+</div>
+<iconify-icon class="text-gray-600" icon="mdi:chevron-right"></iconify-icon>
+</div>
+<div class="bg-gray-800/10 p-4 rounded-xl flex justify-between items-center border border-gray-700/20">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:cog-outline"></iconify-icon>
+<span class="text-sm">系统与安全设置</span>
+</div>
+<iconify-icon class="text-gray-600" icon="mdi:chevron-right"></iconify-icon>
+</div>
+<button class="w-full mt-8 py-4 rounded-xl border border-red-500/30 text-red-500 text-sm font-bold bg-red-500/5">退出登录</button>
+</div>
+</div>
+<!-- [通用页面] 发布需求 (Market Post) -->
+<div class="hidden industrial-bg p-5 pb-32" id="page-market-post">
+<div class="flex items-center gap-4 mb-8">
+<iconify-icon class="text-2xl text-white" icon="mdi:chevron-left" onclick="switchPage('market')"></iconify-icon>
+<h2 class="text-xl font-bold text-white">发布非标需求</h2>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-[10px] text-gray-500 uppercase mb-2 block font-bold">需求标题 / Title</label>
+<input class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-3 text-sm outline-none focus:border-[#165DFF]" placeholder="如：300吨液压机阀组优化设计" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] text-gray-500 uppercase mb-2 block font-bold">预算金额 (CNY)</label>
+<input class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-3 text-sm outline-none" placeholder="¥ 0.00" type="number"/>
+</div>
+<div>
+<label class="text-[10px] text-gray-500 uppercase mb-2 block font-bold">交付周期 (Day)</label>
+<input class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-3 text-sm outline-none" placeholder="预计天数" type="number"/>
+</div>
+</div>
+<div>
+<label class="text-[10px] text-gray-500 uppercase mb-2 block font-bold">详细描述与技术指标</label>
+<textarea class="w-full bg-gray-800/50 border border-gray-700 rounded-lg p-3 text-sm outline-none" placeholder="请描述具体工况、环境、精度、材料及交付文档要求..." rows="5"></textarea>
+</div>
+<div>
+<label class="text-[10px] text-gray-500 uppercase mb-2 block font-bold">上传参考图纸/附件 (PDF/DWG/STEP)</label>
+<div class="w-full h-32 border-2 border-dashed border-gray-700 rounded-xl flex flex-col items-center justify-center text-gray-600">
+<iconify-icon class="text-4xl mb-2" icon="mdi:cloud-upload-outline"></iconify-icon>
+<span class="text-[10px]">点击或拖拽上传文件 (Max 50MB)</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-xl btn-industrial text-white font-bold shadow-xl shadow-blue-500/20" onclick="handleSubmitOrder()">确认并公开发布</button>
+</div>
+</div>
+</div>
+<!-- 底部导航栏 -->
+<div class="hidden h-20 glass-morphism absolute bottom-0 left-0 right-0 z-50 flex items-center justify-around px-2" id="bottom-nav">
+<div class="flex flex-col items-center gap-1 cursor-pointer tab-active" onclick="switchPage('home', this)">
+<iconify-icon class="text-2xl" icon="mdi:home-variant"></iconify-icon>
+<span class="text-[9px] font-bold">首页</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer text-gray-500" onclick="switchPage('market', this)">
+<iconify-icon class="text-2xl" icon="mdi:factory"></iconify-icon>
+<span class="text-[9px] font-bold">需求广场</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer text-gray-500" onclick="switchPage('learn', this)">
+<iconify-icon class="text-2xl" icon="mdi:school"></iconify-icon>
+<span class="text-[9px] font-bold">知识学习</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer text-gray-500" onclick="switchPage('message', this)">
+<iconify-icon class="text-2xl" icon="mdi:message-processing"></iconify-icon>
+<span class="text-[9px] font-bold">消息</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer text-gray-500" onclick="switchPage('mine', this)">
+<iconify-icon class="text-2xl" icon="mdi:account"></iconify-icon>
+<span class="text-[9px] font-bold">我的</span>
+</div>
+</div>
+<!-- Toast 弹出层 -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/90 text-white px-6 py-3 rounded-xl text-xs z-[200] hidden opacity-0 transition-all duration-300 border border-gray-700" id="toast">
+            操作成功
+        </div>
+</div>
+<script>
+        // 页面跳转逻辑
+        function switchPage(pageId, element) {
+            // 隐藏所有主页面
+            const pages = document.querySelectorAll('#page-container > div');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // 显示目标页面
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.remove('hidden');
+                // 自动滚动到顶部
+                document.getElementById('page-container').scrollTop = 0;
+            }
+
+            // 处理导航高亮
+            if (element) {
+                const tabs = document.querySelectorAll('#bottom-nav > div');
+                tabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                    t.classList.add('text-gray-500');
+                });
+                element.classList.add('tab-active');
+                element.classList.remove('text-gray-500');
+            }
+
+            // 处理特殊页面的导航栏显示/隐藏
+            const noNavPages = ['splash', 'login', 'market-detail', 'chat', 'market-post'];
+            const nav = document.getElementById('bottom-nav');
+            if (noNavPages.includes(pageId)) {
+                nav.classList.add('hidden');
+            } else {
+                nav.classList.remove('hidden');
+            }
+        }
+
+        // 模拟登录逻辑
+        function handleLogin() {
+            showToast("正在建立加密连接...");
+            setTimeout(() => {
+                switchPage('home');
+            }, 1000);
+        }
+
+        // 模拟交互反馈
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.style.opacity = '1', 10);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2000);
+        }
+
+        function handleTakeOrder() {
+            showToast("接单成功！请在消息中与需求方沟通");
+            setTimeout(() => switchPage('message'), 1000);
+        }
+
+        function handleConsult() {
+            showToast("正在连接专家...");
+            setTimeout(() => switchPage('chat'), 800);
+        }
+
+        function handleSubmitOrder() {
+            showToast("需求已上传，正在进行合规审核...");
+            setTimeout(() => switchPage('market'), 1500);
+        }
+
+        // 启动页自动跳转
+        window.onload = () => {
+            setTimeout(() => {
+                switchPage('login');
+            }, 2600);
+        };
+    </script>
+</body>
+</html>

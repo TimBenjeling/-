@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>工智联 - 登录</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #0B1120; color: #E5E7EB; font-family: sans-serif; }
+        .app-container { width: 375px; height: 812px; margin: 0 auto; position: relative; overflow: hidden; background: #0B1120; border: 8px solid #1F2937; border-radius: 40px; }
+        .industrial-bg { background-image: radial-gradient(circle at 1px 1px, rgba(22, 93, 255, 0.1) 1px, transparent 0); background-size: 20px 20px; }
+        .btn-industrial { background: linear-gradient(135deg, #165DFF 0%, #0045E6 100%); border: 1px solid rgba(255,255,255,0.1); }
+        .btn-industrial:active { transform: scale(0.96); filter: brightness(1.2); }
+        @keyframes gear-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .gear-spin { animation: gear-spin 10s linear infinite; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col industrial-bg">
+<!-- Brand Section -->
+<div class="flex-1 flex flex-col items-center justify-center p-10">
+<div class="relative w-40 h-40 mb-10">
+<div class="absolute inset-0 border-2 border-dashed border-[#165DFF]/30 rounded-full gear-spin"></div>
+<div class="absolute inset-4 border border-[#FF7D00]/20 rounded-lg -rotate-12"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<iconify-icon class="text-7xl text-[#165DFF] mb-2 shadow-2xl shadow-blue-500/50" icon="mdi:robot-industrial"></iconify-icon>
+<h1 class="text-3xl font-black italic text-white tracking-widest">IND-LINK</h1>
+</div>
+</div>
+<div class="text-center">
+<h2 class="text-2xl font-black text-white italic mb-2">工智联</h2>
+<p class="text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em] leading-relaxed">High-End Mechanical Tech <br/> Service Platform</p>
+</div>
+</div>
+<!-- Login Form -->
+<div class="px-8 pb-16 space-y-6">
+<div class="space-y-4">
+<div class="relative">
+<label class="text-[9px] text-gray-600 font-black absolute -top-1.5 left-4 bg-[#0B1120] px-1 uppercase tracking-widest">Account / ID</label>
+<input class="w-full bg-gray-900/50 border border-gray-800 rounded-xl p-4 text-xs outline-none focus:border-[#165DFF] transition-all text-gray-200" placeholder="工程师ID 或 手机号" type="text"/>
+</div>
+<div class="relative">
+<label class="text-[9px] text-gray-600 font-black absolute -top-1.5 left-4 bg-[#0B1120] px-1 uppercase tracking-widest">Password</label>
+<input class="w-full bg-gray-900/50 border border-gray-800 rounded-xl p-4 text-xs outline-none focus:border-[#165DFF] transition-all text-gray-200" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex justify-between items-center text-[10px] text-gray-500 font-bold">
+<label class="flex items-center gap-2"><input class="accent-[#165DFF]" type="checkbox"/> 记住密码</label>
+<a class="text-[#165DFF]" href="#">忘记密码?</a>
+</div>
+<a class="block" href="index.html">
+<button class="w-full py-4 rounded-2xl text-white font-black italic btn-industrial shadow-2xl shadow-blue-600/30 uppercase tracking-widest">Enter Platform</button>
+</a>
+<div class="flex items-center gap-4 py-4">
+<div class="flex-1 h-[1px] bg-gray-800"></div>
+<span class="text-[9px] text-gray-600 uppercase font-black tracking-widest">Authorized Access</span>
+<div class="flex-1 h-[1px] bg-gray-800"></div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<button class="py-2 border border-gray-800 rounded-xl flex justify-center hover:bg-gray-800/30 transition-all"><iconify-icon class="text-xl text-green-600" icon="ri:wechat-fill"></iconify-icon></button>
+<button class="py-2 border border-gray-800 rounded-xl flex justify-center hover:bg-gray-800/30 transition-all"><iconify-icon class="text-xl text-[#165DFF]" icon="ri:fingerprint-line"></iconify-icon></button>
+<button class="py-2 border border-gray-800 rounded-xl flex justify-center hover:bg-gray-800/30 transition-all"><iconify-icon class="text-xl text-blue-400" icon="ri:qq-fill"></iconify-icon></button>
+</div>
+<p class="text-center text-[10px] text-gray-600">没有入驻账号? <a class="text-[#FF7D00] font-black italic" href="#">申请工程师资质认证</a></p>
+</div>
+<!-- Footer Copyright -->
+<div class="pb-10 text-center">
+<p class="text-[8px] text-gray-700 font-bold uppercase tracking-widest">© 2026 Industrial Intelligence Link Technology Co., Ltd.</p>
+</div>
+</div>
+</body>
+</html>

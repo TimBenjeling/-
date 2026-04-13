@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>工智联 - 专家广场</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #0B1120; color: #E5E7EB; font-family: sans-serif; }
+        .app-container { width: 375px; height: 812px; margin: 0 auto; position: relative; overflow: hidden; background: #0B1120; border: 8px solid #1F2937; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .industrial-card { background: rgba(31, 41, 55, 0.4); border: 1px solid rgba(22, 93, 255, 0.2); border-radius: 12px; }
+        .nav-active { color: #165DFF; text-shadow: 0 0 8px rgba(22, 93, 255, 0.6); }
+        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(10px); border-top: 1px solid rgba(22, 93, 255, 0.1); }
+        .expert-border { border-left: 3px solid #165DFF; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+<!-- Header -->
+<div class="p-5 flex items-center gap-4 bg-[#0B1120] sticky top-0 z-10 border-b border-gray-800">
+<a href="index.html"><iconify-icon class="text-2xl text-white" icon="mdi:chevron-left"></iconify-icon></a>
+<h1 class="text-xl font-black italic text-white uppercase tracking-wider">Expert Plaza</h1>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-24 p-5">
+<!-- Search & Tags -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar mb-6">
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-[#165DFF] text-white text-[10px] font-bold">全部领域</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">哈工大专家团</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">精密制造</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">流体动力</button>
+</div>
+<!-- Experts List -->
+<div class="space-y-4">
+<!-- Expert 1 -->
+<div class="industrial-card p-5 expert-border">
+<div class="flex gap-4">
+<img alt="expert" class="w-16 h-16 rounded-xl border border-[#165DFF]" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/896bd1516fe94769a65cbf29487649fa.jpg"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-black text-white">王建国 博士</h4>
+<div class="text-[#FF7D00] text-[8px] flex">
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+</div>
+</div>
+<p class="text-[9px] text-blue-500 font-bold mb-2">特种机器人国家实验室 · 副教授</p>
+<p class="text-[10px] text-gray-400 leading-relaxed mb-4">深耕5轴联动数控系统、精密主轴动态热平衡补偿及非标运动学控制领域15年...</p>
+<div class="flex justify-between items-center">
+<span class="text-[9px] text-gray-600 font-bold">已解答 1.5k+ 咨询</span>
+<button class="bg-[#165DFF] text-white text-[9px] font-black px-4 py-1.5 rounded-lg shadow-lg shadow-blue-500/20">立即咨询</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Expert 2 -->
+<div class="industrial-card p-5 border-l-3 border-[#FF7D00]">
+<div class="flex gap-4">
+<img alt="expert" class="w-16 h-16 rounded-xl border border-[#FF7D00]" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/896bd1516fe94769a65cbf29487649fa.jpg"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-black text-white">陈工 (高级液压师)</h4>
+<div class="text-gray-600 text-[8px] flex">
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star"></iconify-icon>
+<iconify-icon icon="mdi:star-half"></iconify-icon>
+</div>
+</div>
+<p class="text-[9px] text-[#FF7D00] font-bold mb-2">某重工装备事业部 · 总工</p>
+<p class="text-[10px] text-gray-400 leading-relaxed mb-4">专注超高压、大流量液压站非标设计，某型号多路阀国产化替代项目主导者...</p>
+<div class="flex justify-between items-center">
+<span class="text-[9px] text-gray-600 font-bold">已解答 856+ 咨询</span>
+<button class="bg-[#165DFF] text-white text-[9px] font-black px-4 py-1.5 rounded-lg shadow-lg shadow-blue-500/20">立即咨询</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Bar -->
+<div class="h-20 glass-nav absolute bottom-0 left-0 right-0 flex items-center justify-around px-2 pb-2">
+<a class="flex flex-col items-center gap-1 nav-active" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home-variant"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="market.html">
+<iconify-icon class="text-2xl" icon="mdi:factory"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Market</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="academy.html">
+<iconify-icon class="text-2xl" icon="mdi:school"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Learn</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="messages.html">
+<iconify-icon class="text-2xl" icon="mdi:message-processing"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Msg</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="profile.html">
+<iconify-icon class="text-2xl" icon="mdi:account-hard-hat"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Profile</span>
+</a>
+</div>
+</div>
+</body>
+</html>

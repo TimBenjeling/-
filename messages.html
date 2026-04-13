@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>工智联 - 消息中心</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #0B1120; color: #E5E7EB; font-family: sans-serif; }
+        .app-container { width: 375px; height: 812px; margin: 0 auto; position: relative; overflow: hidden; background: #0B1120; border: 8px solid #1F2937; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .nav-active { color: #165DFF; text-shadow: 0 0 8px rgba(22, 93, 255, 0.6); }
+        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(10px); border-top: 1px solid rgba(22, 93, 255, 0.1); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+<!-- Header -->
+<div class="p-5 flex justify-between items-center bg-[#0B1120] sticky top-0 z-10 border-b border-gray-800">
+<h1 class="text-xl font-black italic text-white uppercase tracking-wider">Message Center</h1>
+<iconify-icon class="text-2xl text-gray-400" icon="mdi:playlist-check"></iconify-icon>
+</div>
+<!-- Notification Categories -->
+<div class="flex items-center justify-around py-6 bg-gray-900/30 border-b border-gray-800">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center relative">
+<iconify-icon class="text-2xl text-blue-500" icon="mdi:bell-outline"></iconify-icon>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-[8px] flex items-center justify-center rounded-full font-black">9+</span>
+</div>
+<span class="text-[10px] text-gray-400 font-bold">系统通知</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-2xl bg-[#FF7D00]/10 flex items-center justify-center">
+<iconify-icon class="text-2xl text-[#FF7D00]" icon="mdi:briefcase-check-outline"></iconify-icon>
+</div>
+<span class="text-[10px] text-gray-400 font-bold">需求动态</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center">
+<iconify-icon class="text-2xl text-green-500" icon="mdi:account-group-outline"></iconify-icon>
+</div>
+<span class="text-[10px] text-gray-400 font-bold">社区互动</span>
+</div>
+</div>
+<!-- Chat List -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-24">
+<div class="divide-y divide-gray-800/50">
+<!-- Chat 1 -->
+<div class="p-5 flex gap-4 hover:bg-gray-800/20 active:scale-95 transition-all">
+<div class="relative">
+<img alt="avatar" class="w-12 h-12 rounded-xl" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/522d780dce68464c983d3df5d03c8fa5.jpg"/>
+<span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-[#0B1120]"></span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-xs font-bold text-white italic">拓扑结构智能制造中心</h4>
+<span class="text-[9px] text-gray-600">14:20</span>
+</div>
+<p class="text-[10px] text-gray-500 line-clamp-1">李工您好，关于那个5轴外罩板金的图纸，我们在STEP格式转换中...</p>
+</div>
+</div>
+<!-- Chat 2 -->
+<div class="p-5 flex gap-4 hover:bg-gray-800/20 active:scale-95 transition-all">
+<div class="relative">
+<img alt="avatar" class="w-12 h-12 rounded-xl" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/522d780dce68464c983d3df5d03c8fa5.jpg"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-xs font-bold text-white italic">哈工大非标研究院</h4>
+<span class="text-[9px] text-gray-600">10:45</span>
+</div>
+<p class="text-[10px] text-gray-500 line-clamp-1">好的，期待我们的长期合作。合同电子档已经通过平台发送给您了。</p>
+</div>
+</div>
+<!-- Chat 3 -->
+<div class="p-5 flex gap-4 hover:bg-gray-800/20 active:scale-95 transition-all">
+<div class="w-12 h-12 rounded-xl bg-gray-800/50 flex items-center justify-center">
+<iconify-icon class="text-2xl text-gray-600" icon="mdi:robot-confused-outline"></iconify-icon>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-xs font-bold text-white italic">智联小助手 (AI)</h4>
+<span class="text-[9px] text-gray-600">昨天</span>
+</div>
+<p class="text-[10px] text-gray-500 line-clamp-1">您好！检测到您有一份液压仿真报告即将到期，请及时更新。</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Bar -->
+<div class="h-20 glass-nav absolute bottom-0 left-0 right-0 flex items-center justify-around px-2 pb-2">
+<a class="flex flex-col items-center gap-1 text-gray-500" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home-variant"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="market.html">
+<iconify-icon class="text-2xl" icon="mdi:factory"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Market</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="academy.html">
+<iconify-icon class="text-2xl" icon="mdi:school"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Learn</span>
+</a>
+<a class="flex flex-col items-center gap-1 nav-active" href="messages.html">
+<iconify-icon class="text-2xl" icon="mdi:message-processing"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Msg</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="profile.html">
+<iconify-icon class="text-2xl" icon="mdi:account-hard-hat"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Profile</span>
+</a>
+</div>
+</div>
+</body>
+</html>

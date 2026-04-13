@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>工智联 - 需求广场</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #0B1120; color: #E5E7EB; font-family: sans-serif; }
+        .app-container { width: 375px; height: 812px; margin: 0 auto; position: relative; overflow: hidden; background: #0B1120; border: 8px solid #1F2937; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .industrial-card { background: rgba(31, 41, 55, 0.4); border: 1px solid rgba(22, 93, 255, 0.2); border-radius: 12px; }
+        .nav-active { color: #165DFF; text-shadow: 0 0 8px rgba(22, 93, 255, 0.6); }
+        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(10px); border-top: 1px solid rgba(22, 93, 255, 0.1); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+<!-- Header -->
+<div class="p-5 flex justify-between items-center bg-[#0B1120] sticky top-0 z-10 border-b border-gray-800">
+<h1 class="text-xl font-black italic text-white uppercase tracking-wider">Market Square</h1>
+<iconify-icon class="text-2xl text-[#165DFF]" icon="mdi:filter-variant"></iconify-icon>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-24 p-5">
+<!-- Search -->
+<div class="w-full bg-gray-800/50 rounded-full flex items-center px-4 py-2 border border-gray-700/50 mb-6">
+<iconify-icon class="text-gray-500 mr-2" icon="mdi:magnify"></iconify-icon>
+<input class="bg-transparent text-xs w-full outline-none text-gray-300" placeholder="搜素材料、工序、图纸要求..." type="text"/>
+</div>
+<!-- Categories -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar mb-6">
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-[#165DFF] text-white text-[10px] font-bold">全部</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">非标结构</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">精密加工</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">液压控制</button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full bg-gray-800 text-gray-400 text-[10px] font-bold">PCB打样</button>
+</div>
+<!-- Order List -->
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="industrial-card p-4 relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-xs font-bold text-white pr-10">多级离心泵轴承箱拓扑优化 (ABAQUS)</h4>
+<span class="text-xs text-[#FF7D00] font-black italic">¥ 12,000</span>
+</div>
+<p class="text-[9px] text-gray-500 line-clamp-2 mb-4 leading-relaxed">需要基于ABAQUS软件进行轻量化优化，要求减重15%以上，并输出应力云图及模态分析报告。</p>
+<div class="flex items-center gap-4 text-[8px] text-gray-400 mb-4 font-bold">
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:clock-outline"></iconify-icon> 20天交付</span>
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:map-marker-outline"></iconify-icon> 远程协同</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-gray-800">
+<div class="flex items-center gap-2">
+<img alt="avatar" class="w-5 h-5 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/a8b3e60b62d8436fa3f87e7f880edb72.jpg"/>
+<span class="text-[9px] text-gray-500">拓扑结构智能制造</span>
+</div>
+<button class="bg-[#165DFF] text-white text-[9px] font-black px-4 py-1.5 rounded-lg shadow-lg shadow-blue-500/20">立即接单</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="industrial-card p-4">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-xs font-bold text-white">精密行星减速机非标外壳加工 (50件)</h4>
+<span class="text-xs text-[#FF7D00] font-black italic">¥ 18,500</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4 text-[8px] text-gray-500">
+<div class="bg-gray-800 px-2 py-1 rounded">材料: 航空铝 7075</div>
+<div class="bg-gray-800 px-2 py-1 rounded">精度: IT6 级</div>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-gray-800">
+<div class="flex items-center gap-2">
+<img alt="avatar" class="w-5 h-5 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/a8b3e60b62d8436fa3f87e7f880edb72.jpg"/>
+<span class="text-[9px] text-gray-500">哈工大非标研究院</span>
+</div>
+<button class="bg-gray-700 text-gray-400 text-[9px] font-black px-4 py-1.5 rounded-lg">方案匹配中</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="industrial-card p-4">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-xs font-bold text-white pr-10">自动包装机PLC回路设计与柜内布线</h4>
+<span class="text-xs text-[#FF7D00] font-black italic">¥ 5,500</span>
+</div>
+<div class="flex items-center gap-4 text-[8px] text-gray-400 mb-4 font-bold">
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:clock-outline"></iconify-icon> 5天交付</span>
+<span class="flex items-center gap-1"><iconify-icon icon="mdi:map-marker-outline"></iconify-icon> 上海·金山</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-gray-800">
+<div class="flex items-center gap-2">
+<img alt="avatar" class="w-5 h-5 rounded-full" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/a8b3e60b62d8436fa3f87e7f880edb72.jpg"/>
+<span class="text-[9px] text-gray-500">申通装备中心</span>
+</div>
+<button class="bg-[#165DFF] text-white text-[9px] font-black px-4 py-1.5 rounded-lg shadow-lg shadow-blue-500/20">立即接单</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="absolute bottom-24 right-6 w-14 h-14 rounded-full bg-[#FF7D00] flex items-center justify-center text-white shadow-xl shadow-orange-500/40 z-20 border-4 border-[#0B1120]">
+<iconify-icon class="text-3xl" icon="mdi:plus-thick"></iconify-icon>
+</button>
+<!-- Navigation Bar -->
+<div class="h-20 glass-nav absolute bottom-0 left-0 right-0 flex items-center justify-around px-2 pb-2">
+<a class="flex flex-col items-center gap-1 text-gray-500" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home-variant"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 nav-active" href="market.html">
+<iconify-icon class="text-2xl" icon="mdi:factory"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Market</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="academy.html">
+<iconify-icon class="text-2xl" icon="mdi:school"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Learn</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="messages.html">
+<iconify-icon class="text-2xl" icon="mdi:message-processing"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Msg</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="profile.html">
+<iconify-icon class="text-2xl" icon="mdi:account-hard-hat"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Profile</span>
+</a>
+</div>
+</div>
+</body>
+</html>

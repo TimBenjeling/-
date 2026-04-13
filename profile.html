@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>工智联 - 个人中心</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/echarts.min.5.4.3.js"></script>
+<style>
+        body { background-color: #0B1120; color: #E5E7EB; font-family: sans-serif; }
+        .app-container { width: 375px; height: 812px; margin: 0 auto; position: relative; overflow: hidden; background: #0B1120; border: 8px solid #1F2937; border-radius: 40px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .industrial-card { background: rgba(31, 41, 55, 0.4); border: 1px solid rgba(22, 93, 255, 0.2); border-radius: 12px; }
+        .nav-active { color: #165DFF; text-shadow: 0 0 8px rgba(22, 93, 255, 0.6); }
+        .glass-nav { background: rgba(11, 17, 32, 0.9); backdrop-filter: blur(10px); border-top: 1px solid rgba(22, 93, 255, 0.1); }
+        .profile-header { background: linear-gradient(180deg, rgba(22, 93, 255, 0.2) 0%, rgba(11, 17, 32, 1) 100%); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="app-container flex flex-col">
+<!-- Profile Header -->
+<div class="profile-header px-5 pt-12 pb-8 flex flex-col items-center">
+<div class="relative mb-4">
+<img alt="avatar" class="w-24 h-24 rounded-3xl border-2 border-[#165DFF] shadow-2xl shadow-blue-500/20" src="https://modao.cc/agent-py/media/generated_images/2026-04-13/8753cf0842ca44938f138cb90a994b1e.jpg"/>
+<div class="absolute -bottom-2 -right-2 bg-[#FF7D00] text-white text-[10px] font-black px-2 py-0.5 rounded-lg border-2 border-[#0B1120]">L5 Pro</div>
+</div>
+<h2 class="text-xl font-black text-white italic">李志远 <iconify-icon class="text-blue-500 text-sm align-middle" icon="mdi:check-decagram"></iconify-icon></h2>
+<p class="text-[9px] text-gray-500 uppercase tracking-widest font-bold mt-1">Senior Mechanical Engineer · CNC Expert</p>
+<div class="flex gap-10 mt-6">
+<div class="text-center">
+<p class="text-lg font-black text-white italic">148</p>
+<p class="text-[8px] text-gray-600 font-bold uppercase">接单</p>
+</div>
+<div class="text-center">
+<p class="text-lg font-black text-white italic">4.9</p>
+<p class="text-[8px] text-gray-600 font-bold uppercase">评分</p>
+</div>
+<div class="text-center">
+<p class="text-lg font-black text-white italic">1.2w</p>
+<p class="text-[8px] text-gray-600 font-bold uppercase">粉丝</p>
+</div>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pb-24 px-5">
+<!-- Assets Card -->
+<div class="industrial-card p-5 mb-8 flex justify-between items-center bg-gray-800/20">
+<div>
+<p class="text-[8px] text-gray-500 uppercase font-black mb-1">Total Balance (CNY)</p>
+<h3 class="text-2xl font-black text-white italic tracking-tighter">¥ 14,250.32</h3>
+</div>
+<button class="bg-[#165DFF] px-5 py-2 rounded-xl text-[10px] font-black shadow-lg shadow-blue-500/20">提现</button>
+</div>
+<!-- ECharts Section -->
+<h3 class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-4">收益趋势 (近7日)</h3>
+<div class="w-full h-40 industrial-card p-2 mb-8" id="incomeChart"></div>
+<!-- Order Management -->
+<div class="grid grid-cols-4 gap-2 mb-8">
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-gray-800/50 flex items-center justify-center relative">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:clipboard-text-outline"></iconify-icon>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-[#FF7D00] text-[8px] flex items-center justify-center rounded-full font-black">2</span>
+</div>
+<span class="text-[9px] text-gray-500 font-bold">待接单</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-gray-800/50 flex items-center justify-center">
+<iconify-icon class="text-xl text-blue-500" icon="mdi:cog-transfer-outline"></iconify-icon>
+</div>
+<span class="text-[9px] text-gray-500 font-bold">执行中</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-gray-800/50 flex items-center justify-center">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:checkbox-marked-circle-outline"></iconify-icon>
+</div>
+<span class="text-[9px] text-gray-500 font-bold">已交付</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-lg bg-gray-800/50 flex items-center justify-center">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:message-draw"></iconify-icon>
+</div>
+<span class="text-[9px] text-gray-500 font-bold">待评价</span>
+</div>
+</div>
+<!-- Menu List -->
+<div class="space-y-3 pb-10">
+<div class="industrial-card p-4 flex justify-between items-center border border-gray-700/20">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-green-500" icon="mdi:shield-check-outline"></iconify-icon>
+<span class="text-xs font-bold">我的实名/资质认证</span>
+</div>
+<span class="text-[8px] bg-green-900/40 text-green-500 px-2 py-0.5 rounded font-black italic">VERIFIED</span>
+</div>
+<div class="industrial-card p-4 flex justify-between items-center border border-gray-700/20">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-yellow-500" icon="mdi:star-outline"></iconify-icon>
+<span class="text-xs font-bold">我的收藏与关注</span>
+</div>
+<iconify-icon class="text-gray-600" icon="mdi:chevron-right"></iconify-icon>
+</div>
+<div class="industrial-card p-4 flex justify-between items-center border border-gray-700/20">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-400" icon="mdi:cog-outline"></iconify-icon>
+<span class="text-xs font-bold">系统设置与隐私</span>
+</div>
+<iconify-icon class="text-gray-600" icon="mdi:chevron-right"></iconify-icon>
+</div>
+</div>
+</div>
+<!-- Navigation Bar -->
+<div class="h-20 glass-nav absolute bottom-0 left-0 right-0 flex items-center justify-around px-2 pb-2">
+<a class="flex flex-col items-center gap-1 text-gray-500" href="index.html">
+<iconify-icon class="text-2xl" icon="mdi:home-variant"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="market.html">
+<iconify-icon class="text-2xl" icon="mdi:factory"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Market</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="academy.html">
+<iconify-icon class="text-2xl" icon="mdi:school"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Learn</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-500" href="messages.html">
+<iconify-icon class="text-2xl" icon="mdi:message-processing"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Msg</span>
+</a>
+<a class="flex flex-col items-center gap-1 nav-active" href="profile.html">
+<iconify-icon class="text-2xl" icon="mdi:account-hard-hat"></iconify-icon>
+<span class="text-[9px] font-black uppercase">Profile</span>
+</a>
+</div>
+</div>
+<script>
+        var chartDom = document.getElementById('incomeChart');
+        var myChart = echarts.init(chartDom, 'dark');
+        var option = {
+            backgroundColor: 'transparent',
+            grid: { top: 10, bottom: 20, left: 30, right: 10 },
+            xAxis: {
+                type: 'category',
+                data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                axisLine: { show: false },
+                axisTick: { show: false },
+                axisLabel: { fontSize: 8, color: '#6B7280' }
+            },
+            yAxis: {
+                type: 'value',
+                splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+                axisLabel: { fontSize: 8, color: '#6B7280' }
+            },
+            series: [{
+                data: [1200, 2100, 800, 1500, 2400, 3100, 2800],
+                type: 'line',
+                smooth: true,
+                symbol: 'none',
+                lineStyle: { color: '#165DFF', width: 2 },
+                areaStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        { offset: 0, color: 'rgba(22, 93, 255, 0.4)' },
+                        { offset: 1, color: 'rgba(22, 93, 255, 0)' }
+                    ])
+                }
+            }]
+        };
+        myChart.setOption(option);
+    </script>
+</body>
+</html>
